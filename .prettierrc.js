@@ -1,0 +1,8 @@
+export default {
+    arrowParens: "avoid",
+    bracketSameLine: true,
+    bracketSpacing: false,
+    singleQuote: false,
+    jsxSingleQuote: false,
+    trailingComma: "all",
+};

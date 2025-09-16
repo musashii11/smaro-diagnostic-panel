@@ -1,0 +1,10 @@
+services:
+  smaro-diagnostics:
+    container_name: smaro-diagnostics
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "4174:80"
+    environment:
+      - NODE_ENV=production

@@ -1,0 +1,81 @@
+import React, {Fragment, useRef,} from "react"
+import {Dialog, DialogBackdrop, DialogPanel, DialogTitle, Transition} from "@headlessui/react"
+import closeIcon from "@/assets/svg/x-mark.svg"
+import LabelContainer from "@/components/Common/LabelContainer";
+import {dummyDataType} from "./TasksTable";
+
+interface OwnProps {
+    show: boolean;
+    setShow: (value: boolean) => void;
+    data?: dummyDataType
+}
+
+type Props = OwnProps;
+
+const PreviewTasks: React.FC<Props> = ({show, setShow, data}) => {
+
+    const cancelButtonRef = useRef(null);
+    return (
+        <Transition show={show} as={Fragment}>
+            <Dialog as="div" className="relative z-10 max-w-2xl" initialFocus={cancelButtonRef} onClose={setShow}>
+                <DialogBackdrop className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"/>
+
+                <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+                    <div className="flex min-h-full items-end justify-center p-4 text-center lg:items-center lg:p-0">
+                        <DialogPanel
+                            style={{width: "1063px", height: "384px"}}
+                            className="relative transform rounded-lg bg-white text-left shadow-xl  transition-all lg:my-8 w-[calc(100%-62px)]">
+                            <div className="bg-white px-4 p-1 lg:p-4 lg:pb-2 border-b-2">
+                                <div className="lg:flex lg:items-start">
+                                    <div className=" text-center lg:ml-4 lg:mt-0 lg:text-left w-full">
+                                        <div className="flex justify-between w-full">
+                                            <DialogTitle as="h3"
+                                                         className="text-base font-semibold leading-6 text-gray-900">
+                                                Preview task
+                                            </DialogTitle>
+                                            <img className="text-blue-500 w-5" src={closeIcon}
+                                                 onClick={() => setShow(false)} alt=""/>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="w-full h-full grid text-gray-500 grid-cols-3 px-20 py-5 pb-32">
+
+                                <LabelContainer label="Priority">
+                                    <p>{data?.prority}</p>
+                                </LabelContainer>
+
+                                <LabelContainer label="Availability">
+                                    <p>{data?.status}</p>
+                                </LabelContainer>
+                                <LabelContainer label="User">
+                                    <p>{data?.assigneeName}</p>
+                                </LabelContainer>
+                                <LabelContainer label="Due Date">
+                                    <p>{`${data?.dueDate.date} ${data?.dueDate.time}`}</p>
+                                </LabelContainer>
+
+                            </div>
+
+                            <div
+                                className=" h-[71px] border-t border-[#CED4DA] w-full flex gap-x-2 justify-end items-center px-4">
+                                <button onClick={() => {
+                                    setShow(false)
+                                }} className="bg-[#6C757D] rounded-[4px] text-base font-semibold px-4 py-[10px]">
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                        </DialogPanel>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    )
+}
+
+export default PreviewTasks;
+
